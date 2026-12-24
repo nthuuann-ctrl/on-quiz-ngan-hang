@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Ôn quiz ngân hàng</title>
+<title>Ngân hàng thương mại</title>
 <meta name="description" content="Web ôn trắc nghiệm quản trị ngân hàng, 20 bài.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -26,14 +26,14 @@ body::after{width:48vw;height:48vw;right:-20vw;bottom:-18vw;background:var(--blo
 h1,h2,h3,p{margin:0}h1{font-weight:300;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;text-wrap:balance}
 h2{font-weight:500;font-size:1.1rem}h3{font-weight:500;font-size:1rem;line-height:1.35}
 a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:inherit}
+button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
 main:focus,h1:focus{outline:0}
 .dim{color:var(--dim)}.sm{font-size:.875rem}.num{font-variant-numeric:tabular-nums}
 .app{max-width:1320px;margin:28px auto;background:var(--panel);border-radius:26px;display:grid;grid-template-columns:216px 1fr;padding:10px;box-shadow:0 30px 60px -30px light-dark(#5a5fa055,#0008)}
 .side{padding:22px 14px;display:flex;flex-direction:column;gap:26px;position:sticky;top:10px;align-self:start}
-.brand{font-weight:600;font-size:1.15rem;padding-left:8px}
+.brand{text-wrap:balance;line-height:1.3;font-weight:600;font-size:1.15rem;padding-left:8px}
 nav{display:grid;gap:8px}
 nav a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 10px 6px 6px;border-radius:12px;color:var(--dim)}
 nav a:hover{background:var(--main)}
@@ -86,7 +86,7 @@ fieldset{border:0;padding:0;margin:0}legend,.lab{font-size:12px;color:var(--dim)
 .chip input:focus-visible+span{outline:3px solid var(--indigo);outline-offset:2px}
 .filters{display:grid;gap:18px}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
-input[type=search],select{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:8px 14px}
+input[type=search]{appearance:none;-webkit-appearance:none;width:100%;margin:0;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:8px 14px}
 .q{display:flex;gap:4px;align-items:flex-start;padding:10px 0;content-visibility:auto;contain-intrinsic-size:auto 90px}.q+.q{border-top:1px solid var(--line)}
 .q label{display:flex;gap:12px;flex:1;cursor:pointer;padding:6px 0;min-height:44px}
 .q>div{flex:1;padding:6px 0}
@@ -127,7 +127,7 @@ td{padding:6px 16px 6px 0;border-bottom:1px solid var(--line);vertical-align:top
 @media(min-width:1180px){.grid{grid-template-columns:repeat(var(--k),1fr)}}
 @media(max-width:1000px){.hero{grid-template-columns:1fr}}
 @media(max-width:820px){
-input[type=search],select{font-size:16px}
+input[type=search]{font-size:16px}
 .app{display:block;margin:0;border-radius:0;padding:0;box-shadow:none}
 .side{position:static;padding:14px 16px 10px;gap:8px;background:var(--panel)}.brand{padding:0}
 .side nav{position:fixed;inset:auto 0 0;z-index:9;background:var(--panel);grid-template-columns:repeat(4,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -14px #0006}
@@ -143,7 +143,7 @@ main{border-radius:20px 20px 0 0;padding-bottom:110px}
 <body>
 <div class="app">
 <header class="side">
-<a class="brand" href="#bai">Ôn quiz ngân hàng</a>
+<a class="brand" href="#bai">Ngân hàng thương mại</a>
 <nav aria-label="Mục chính">
 <a href="#bai"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5" cy="5" r="2.6"/><circle cx="15" cy="5" r="2.6"/><circle cx="5" cy="15" r="2.6"/><circle cx="15" cy="15" r="2.6"/></svg>20 bài</a>
 <a href="#chon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 2 2 3-4M2 14l2 2 3-4M11 5h7M11 14h7"/></svg>Chọn câu</a>
@@ -240,7 +240,6 @@ const chset=()=>fixed?new Set([fixed]):F.chs;
 function match(){const c=chset(),k=F.q.trim().toLowerCase();return Q.filter(q=>{const p=g(q.i);
   return(!c.size||c.has(q.c))&&F.types.has(q.t)&&(F.st==="all"||F.st==="new"&&!p[0]||F.st==="bad"&&p[1]||F.st==="ok"&&p[0]===1||F.st==="key"&&q.k||F.st==="star"&&p[3])&&(!k||(plain(q)+" "+(q.o||[q.a]).join(" ")).toLowerCase().includes(k))})}
 const chip=(type,name,val,label,on)=>`<label class="chip"><input type="${type}" name="${name}" value="${val}" id="f-${name}-${val}" ${on?"checked":""}><span>${label}</span></label>`;
-const opt=(v,l,c)=>`<option value="${v}" ${v===c?"selected":""}>${l}</option>`;
 function picker(c){
   if(fixed!==c){F.pick.clear();F.page=1}fixed=c;
   const cnt=t=>(c?B[c]:Q).filter(q=>q.t===t).length;
@@ -250,9 +249,9 @@ function picker(c){
   :`<div><h1>Chọn câu hỏi</h1><p class="dim">Lọc theo ý muốn rồi bấm bắt đầu, hoặc tick từng câu trong danh sách.</p></div>`}
   <form class="card filters" id="flt">${c?"":`<fieldset><legend>Bài (không chọn là lấy cả 20 bài)</legend><div class="chips">${CH.map((_,i)=>chip("checkbox","ch",i+1,i+1,F.chs.has(i+1))).join("")}</div></fieldset>`}
   <fieldset><legend>Dạng câu</legend><div class="chips">${["M","T","F"].map(t=>chip("checkbox","type",t,`${TN[t]} (${fmt(cnt(t))})`,F.types.has(t))).join("")}</div></fieldset>
-  <div class="f2"><label><span class="lab">Tình trạng</span><select id="f-st">${opt("all","Tất cả",F.st)}${opt("new","Chưa làm",F.st)}${opt("bad","Đang sai",F.st)}${opt("ok","Đã đúng",F.st)}${opt("key","Trọng tâm",F.st)}${opt("star","Tự đánh dấu",F.st)}</select></label>
-  <label><span class="lab">Số câu</span><select id="f-n">${["10","20","30","50","100"].map(n=>opt(n,n+" câu",F.n)).join("")}${opt("0","Tất cả câu khớp",F.n)}</select></label>
-  <label><span class="lab">Tìm trong câu hỏi</span><input type="search" id="f-q" value="${esc(F.q)}" placeholder="Từ khoá tiếng Anh"></label></div>
+  <fieldset><legend>Tình trạng</legend><div class="chips">${[["all","Tất cả"],["new","Chưa làm"],["bad","Đang sai"],["ok","Đã đúng"],["key","Trọng tâm"],["star","Tự đánh dấu"]].map(([v,l])=>chip("radio","st",v,l,F.st===v)).join("")}</div></fieldset>
+  <fieldset><legend>Số câu</legend><div class="chips">${["10","20","30","50","100","0"].map(n=>chip("radio","n",n,+n?n:"Tất cả",F.n===n)).join("")}</div></fieldset>
+  <div class="f2"><label><span class="lab">Tìm trong câu hỏi</span><input type="search" id="f-q" value="${esc(F.q)}" placeholder="Từ khoá tiếng Anh"></label></div>
   <div class="f2"><fieldset><legend>Cách làm</legend><div class="chips">${chip("radio","mode","p","Luyện, xem đáp án ngay",F.mode==="p")}${chip("radio","mode","e","Thi thử, chấm cuối bài",F.mode==="e")}</div></fieldset>
   <fieldset><legend>Thứ tự</legend><div class="chips">${chip("checkbox","shuf","1","Trộn câu",F.shuf)}</div></fieldset></div></form>
   <div class="card" id="list"></div><div class="go" id="go"></div></div>`;list()}
@@ -350,11 +349,11 @@ main.addEventListener("change",e=>{const t=e.target,s=(S,v)=>t.checked?S.add(v):
   if(t.dataset.pick){s(F.pick,t.dataset.pick);return bar()}
   if(t.name==="src"){keySrc=t.value;return groups("k")}
   if(t.name==="ans"){showAns=t.checked;const y=scrollY;groups(location.hash==="#sai"?"w":"k");document.getElementById("f-ans-1").focus({preventScroll:true});scrollTo(0,y);return}
-  if(t.name==="ch")s(F.chs,+t.value);else if(t.name==="type")s(F.types,t.value);else if(t.id==="f-st")F.st=t.value;
-  else if(t.id==="f-n"){F.n=t.value;return bar()}else if(t.name==="mode"){F.mode=t.value;return}else if(t.name==="shuf"){F.shuf=t.checked;return}else return;
+  if(t.name==="ch")s(F.chs,+t.value);else if(t.name==="type")s(F.types,t.value);else if(t.name==="st")F.st=t.value;
+  else if(t.name==="n"){F.n=t.value;return bar()}else if(t.name==="mode"){F.mode=t.value;return}else if(t.name==="shuf"){F.shuf=t.checked;return}else return;
   F.page=1;list()});
 addEventListener("keydown",e=>{
-  if(location.hash!=="#quiz"||!sess||sess.done||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT/.test(e.target.tagName))return;
+  if(location.hash!=="#quiz"||!sess||sess.done||e.ctrlKey||e.metaKey||e.altKey||/INPUT/.test(e.target.tagName))return;
   const q=byId(sess.ids[sess.pos]),k=e.key.toUpperCase();
   if(k==="ENTER"){if(e.target.closest("button,a,summary"))return;e.preventDefault();(document.getElementById("show")||document.getElementById("next")||document.getElementById("fin"))?.click();return}
   if(k==="S"){main.querySelector("[data-star]")?.click();return}
