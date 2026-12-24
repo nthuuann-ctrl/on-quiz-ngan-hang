@@ -150,7 +150,7 @@ main{border-radius:20px 20px 0 0;padding-bottom:110px}
 <a href="#sai"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7 7 0 1 0 2.2-5.1L3 7M3 2.5V7h4.5"/></svg>Câu sai<b id="wn" hidden></b></a>
 <a href="#trongtam"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m10 2 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>Trọng tâm</a>
 </nav>
-<p class="save" id="save" role="status">Đang mở tiến độ…</p>
+<p class="save" id="save" role="status" hidden></p>
 </header>
 <main id="main" tabindex="-1"><p>Đang tải câu hỏi…</p></main>
 </div>
@@ -183,11 +183,12 @@ async function flush(){
   try{while(dirty.size){const c=[...dirty][0];dirty.delete(c);const m={};
     for(const id in P)if(chOf(id)===c)m[id.split("-")[1]]=P[id].join("|");
     try{await col.doc("ch"+c).set({m})}catch(e){dirty.add(c);throw e}}
-    saveMsg("Tiến độ được lưu vào tài khoản, mở máy khác vẫn còn.")
+    saveMsg("")
   }catch{saveMsg("Chưa lưu được lên tài khoản. Tiến độ vẫn còn trên máy này.");timer=setTimeout(flush,30000)}
   busy=false;
 }
-const saveMsg=t=>{if(saveEl.textContent!==t)saveEl.textContent=t};
+/* chỉ hiện khi lưu lên tài khoản bị lỗi */
+const saveMsg=t=>{saveEl.textContent=t;saveEl.hidden=!t};
 function merge(docs){let ch=false;const seen={};
   for(const d of docs){const c=+d.id.slice(2),m=(d.data()||{}).m||{};if(!(c>=1&&c<=20))continue;
     for(const n in m){const id=c+"-"+n,r=String(m[n]).split("|").map(Number);if(r.length!==5||r.some(isNaN))continue;seen[id]=1;
@@ -196,12 +197,12 @@ function merge(docs){let ch=false;const seen={};
   for(const id in P)if(!seen[id])dirty.add(chOf(id));
   return ch}
 async function cloud(){
-  const local=()=>saveMsg("Tiến độ đang lưu trên máy này.");local();
+  const local=()=>saveMsg("");
   try{const c=window.claude;if(!c?.use)return;const[db,u]=await Promise.all([c.use("db"),c.use("user")]);if(!db||!u)return;
     const id=await u.id();if(!id)return;col=db.collection("data/users/"+id);
     col.onSnapshot(s=>{if(s.metadata?.fromCache)return;const ch=merge(s.docs);cloudReady=true;
       if(ch){ls.set("onquiz-p",P);badge();const v=location.hash.slice(1);if(v!=="quiz"&&!main.contains(document.activeElement))render()}
-      if(dirty.size)queue();else saveMsg("Tiến độ được lưu vào tài khoản, mở máy khác vẫn còn.")},local)
+      if(dirty.size)queue();else saveMsg("")},local)
   }catch{local()}}
 function badge(){const n=wrongs().length;wn.hidden=!n;wn.textContent=n}
 function mark(id,ok){const p=[...g(id)];p[0]=ok?1:2;p[1]=ok?0:1;p[2]=Math.max(now(),p[2]+1);put(id,p)}
@@ -224,7 +225,7 @@ function home(){
   const arc=(r,p,c)=>{const L=2*Math.PI*r;return`<circle cx="62" cy="62" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="62" cy="62" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${p?Math.max(2,L*p/100):0} ${L}" transform="rotate(-90 62 62)" ${p?"":'opacity="0"'}/>`};
   let weak=Object.keys(B).map(c=>[+c,wrongs(+c).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,3);const hasW=weak.length;
   if(!hasW)weak=Object.keys(B).map(Number).filter(c=>!B[c].some(q=>g(q.i)[0])).slice(0,3).map(c=>[c,0]);
-  main.innerHTML=`<div class="stack"><div class="row between"><div><h1>Hôm nay ôn bài nào?</h1><p class="dim">20 bài, ${fmt(Q.length)} câu. Chọn một bài bên dưới để bắt đầu.</p></div>
+  main.innerHTML=`<div class="stack"><div class="row between"><div><h1>Hôm nay ôn bài nào?</h1></div>
   <form id="hs" role="search" style="flex:0 1 260px"><input type="search" id="hsq" placeholder="Tìm câu hỏi, ví dụ: duration" aria-label="Tìm câu hỏi"></form></div>
   <div class="hero"><div><div class="pic">${ART}</div><div class="band"><div>${live?`<p>Đang làm dở</p><p>${esc(sess.title)}, ${left}/${sess.ids.length} câu</p>`:`<p>Khởi động nhanh</p><p>20 câu trọng tâm ngẫu nhiên từ 20 bài</p>`}</div>${live?'<a class="btn pink" href="#quiz">Làm tiếp</a>':'<button class="btn pink" data-go="quick">Bắt đầu</button>'}</div></div>
   <div class="stack" style="gap:16px"><div class="card ringc"><svg viewBox="0 0 124 124" aria-hidden="true">${arc(54,pc,"var(--indigo)")}${arc(40,rc,"#dd8fb1")}</svg><div><p class="big num">${fmt(done)}</p><p class="sm dim" style="margin-bottom:8px">câu đã làm</p><p class="key" style="--c:var(--indigo)">${pc?Math.max(1,Math.round(pc)):0}% cả 20 bài</p><p class="key" style="--c:#dd8fb1">${done?Math.round(rc)+"% trả lời đúng":"Chưa có câu nào"}</p></div></div>
